@@ -1,0 +1,47 @@
+---
+title: FizzBuzz Fibonacci Combo - Class Structure
+---
+classDiagram
+    class FizzBuzz {
+        -divisor1: number
+        -divisor2: number
+        -phrase1: string
+        -phrase2: string
+        +constructor(divisor1, divisor2, phrase1, phrase2)
+        +evaluate(num: number) string
+        +generate(limitNumber: number) string[]
+        +setDivisors(divisor1: number, divisor2: number) void
+        +setPhrases(phrase1: string, phrase2: string) void
+        +getConfig() object
+    }
+
+    class FibonacciSequence {
+        -sequence: number[]
+        -x: number
+        -y: number
+        -z: number
+        +constructor(x: number, y: number, z: number)
+        -getValueAt(n: number) number
+        +generateSequence() number[]
+        +getValue() number
+        +getSequence() number[]
+        +getFormattedSequence() string
+        +getParameters() object
+        +classicFibonacci(x: number)$ number[]
+    }
+
+    class FizzBuzzFibonacci {
+        -fizzBuzz: FizzBuzz
+        -fibonacci: FibonacciSequence
+        +constructor(x, y, z, divisor1, divisor2, phrase1, phrase2)
+        +generateSequence() Array~string | number~
+        +getFormattedSequence() string
+        +getConfig() object
+    }
+
+    FizzBuzzFibonacci *-- FizzBuzz : composition
+    FizzBuzzFibonacci *-- FibonacciSequence : composition
+
+    note for FizzBuzz "Evaluates numbers based on\ndivisibility rules"
+    note for FibonacciSequence "Generates generalized\nFibonacci sequence\nF(x) = F(x-y) + F(x-z)"
+    note for FizzBuzzFibonacci "Combines both classes to\ngenerate Fibonacci sequence\nwith FizzBuzz substitutions"

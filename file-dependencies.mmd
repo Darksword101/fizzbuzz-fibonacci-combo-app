@@ -1,0 +1,59 @@
+---
+title: FizzBuzz Fibonacci Combo - File Dependencies
+---
+flowchart LR
+    subgraph Entry["Entry Point"]
+        Index["index.html"]
+        Main["main.tsx"]
+    end
+    
+    subgraph Components["React Components"]
+        App["App.tsx"]
+    end
+    
+    subgraph CoreClasses["Core TypeScript Classes"]
+        FizzBuzz["FizzBuzz.ts"]
+        Fibonacci["FibonacciSequence.ts"]
+        Combo["FizzBuzzFibonacci.ts"]
+    end
+    
+    subgraph Styles["Styling"]
+        AppCSS["App.css"]
+        IndexCSS["index.css"]
+    end
+    
+    subgraph Config["Configuration Files"]
+        Package["package.json"]
+        TSConfig["tsconfig.json"]
+        ViteConfig["vite.config.ts"]
+        ESLint["eslint.config.js"]
+    end
+    
+    Index -->|loads| Main
+    Main -->|imports| App
+    Main -->|imports| IndexCSS
+    
+    App -->|imports| Combo
+    App -->|imports| AppCSS
+    
+    Combo -->|imports| FizzBuzz
+    Combo -->|imports| Fibonacci
+    
+    Package -.->|defines deps| Main
+    TSConfig -.->|configures| App
+    TSConfig -.->|configures| Combo
+    TSConfig -.->|configures| FizzBuzz
+    TSConfig -.->|configures| Fibonacci
+    ViteConfig -.->|builds| Index
+    ESLint -.->|lints| App
+    ESLint -.->|lints| Combo
+    
+    style Index fill:#ffd700
+    style Main fill:#646cff,color:#fff
+    style App fill:#61dafb,color:#000
+    style Combo fill:#f96,color:#fff
+    style FizzBuzz fill:#bbf
+    style Fibonacci fill:#bfb
+    
+    classDef configStyle fill:#ddd,stroke:#999,stroke-dasharray: 5 5
+    class Package,TSConfig,ViteConfig,ESLint configStyle

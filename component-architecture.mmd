@@ -1,0 +1,47 @@
+---
+title: FizzBuzz Fibonacci Combo - Component Architecture
+---
+flowchart TB
+    subgraph Browser["Browser Environment"]
+        subgraph React["React Application"]
+            App["App Component<br/>(App.tsx)"]
+            
+            subgraph State["State Management"]
+                FBState["FizzBuzz State:<br/>divisor1, divisor2<br/>phrase1, phrase2"]
+                FibState["Fibonacci State:<br/>x, y, z"]
+                OutputState["Output State:<br/>sequence, error"]
+            end
+            
+            subgraph UI["UI Elements"]
+                FBInputs["FizzBuzz Inputs<br/>(divisors & phrases)"]
+                FibInputs["Fibonacci Inputs<br/>(x, y, z)"]
+                GenButton["Generate Button"]
+                ErrorDisplay["Error Display"]
+                SeqDisplay["Sequence Display"]
+            end
+        end
+    end
+    
+    subgraph Classes["TypeScript Classes"]
+        FizzBuzz["FizzBuzz Class<br/>(FizzBuzz.ts)"]
+        Fibonacci["FibonacciSequence Class<br/>(FibonacciSequence.ts)"]
+        Combo["FizzBuzzFibonacci Class<br/>(FizzBuzzFibonacci.ts)"]
+    end
+    
+    App --> State
+    State --> UI
+    UI --> GenButton
+    GenButton -->|onClick| App
+    App -->|creates instance| Combo
+    Combo -->|uses| FizzBuzz
+    Combo -->|uses| Fibonacci
+    Combo -->|returns result| App
+    App -->|updates| OutputState
+    OutputState --> SeqDisplay
+    OutputState --> ErrorDisplay
+    
+    style App fill:#646cff,color:#fff
+    style Combo fill:#f96,color:#fff
+    style FizzBuzz fill:#bbf
+    style Fibonacci fill:#bfb
+    style GenButton fill:#9f9

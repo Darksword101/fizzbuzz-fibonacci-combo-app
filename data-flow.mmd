@@ -1,0 +1,58 @@
+---
+title: FizzBuzz Fibonacci Combo - Data Flow
+---
+flowchart TD
+    Start(["User Opens Application"]) --> Display["Display Default Values<br/>divisor1=3, divisor2=5<br/>phrase1='fizz', phrase2='buzz'<br/>x=6, y=1, z=2"]
+    
+    Display --> UserInput{"User Modifies<br/>Input Values?"}
+    UserInput -->|Yes| UpdateState["Update React State<br/>with new values"]
+    UserInput -->|No| WaitClick
+    UpdateState --> WaitClick["Wait for Generate Click"]
+    
+    WaitClick --> Click["User Clicks Generate"]
+    Click --> ParseInputs["Parse Input Values<br/>Apply defaults for empty fields"]
+    
+    ParseInputs --> ValidateX{"x > 0?"}
+    ValidateX -->|No| ShowError["Display Error:<br/>'x must be greater than 0'"]
+    ValidateX -->|Yes| CreateCombo["Create FizzBuzzFibonacci Instance<br/>new FizzBuzzFibonacci(x, y, z, div1, div2, p1, p2)"]
+    
+    CreateCombo --> CreateFib["FizzBuzzFibonacci creates<br/>FibonacciSequence(x, y, z)"]
+    CreateCombo --> CreateFB["FizzBuzzFibonacci creates<br/>FizzBuzz(div1, div2, p1, p2)"]
+    
+    CreateFib --> GenFibSeq["Generate Fibonacci Sequence<br/>F(1) to F(x)"]
+    CreateFB --> Ready
+    GenFibSeq --> Ready["Ready to Process"]
+    
+    Ready --> ProcessSeq["For each number in sequence:"]
+    ProcessSeq --> EvalFB["Evaluate with FizzBuzz.evaluate(num)"]
+    
+    EvalFB --> CheckDivisible{"Divisible by<br/>divisor1 & divisor2?"}
+    CheckDivisible -->|Yes| UseBoth["Use phrase1+phrase2"]
+    CheckDivisible -->|No| CheckDiv1{"Divisible by<br/>divisor1?"}
+    
+    CheckDiv1 -->|Yes| UseP1["Use phrase1"]
+    CheckDiv1 -->|No| CheckDiv2{"Divisible by<br/>divisor2?"}
+    
+    CheckDiv2 -->|Yes| UseP2["Use phrase2"]
+    CheckDiv2 -->|No| UseNum["Use original number"]
+    
+    UseBoth --> AddResult["Add to result array"]
+    UseP1 --> AddResult
+    UseP2 --> AddResult
+    UseNum --> AddResult
+    
+    AddResult --> MoreNums{"More numbers<br/>in sequence?"}
+    MoreNums -->|Yes| ProcessSeq
+    MoreNums -->|No| ReturnSeq["Return complete sequence<br/>e.g., [1, 1, 'fizz', 'buzz', 8]"]
+    
+    ReturnSeq --> UpdateOutput["Update Output State<br/>sequence = result"]
+    UpdateOutput --> DisplaySeq["Display Sequence<br/>on UI"]
+    
+    ShowError --> End(["End"])
+    DisplaySeq --> End
+    
+    style Start fill:#9f9
+    style End fill:#f99
+    style CreateCombo fill:#646cff,color:#fff
+    style DisplaySeq fill:#9f9
+    style ShowError fill:#f99
