@@ -36,6 +36,8 @@ This starts the development server with hot module replacement (HMR). Open your 
 
 ### Production Build
 
+Not ready for production.  Currently not handling 0 and negative numbers to give a pop up in the fibonacci sequence generator.
+
 ```bash
 npm run build
 ```
